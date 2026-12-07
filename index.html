@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mokynos — Minecraft-сервер 1.21.11</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14; --card: rgba(14, 22, 38, 0.75); --border: rgba(0, 168, 255, 0.22);
+      --blue: #00a8ff; --text: #eef6ff; --muted: #8fa6c4;
+      --green: #00e676; --red: #ff3b5c; --gold: #ffbe0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; overflow-x: hidden;
+      background-image: radial-gradient(circle at 15% 15%, rgba(0,168,255,0.11), transparent 35%),
+                        radial-gradient(circle at 85% 75%, rgba(0,119,255,0.09), transparent 40%);
+    }
+    header {
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px);
+      background: rgba(7,11,20,0.88); border-bottom: 1px solid var(--border);
+      padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.35rem; color: #fff; text-decoration: none; }
+    .logo img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); }
+    .logo span { color: var(--blue); }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 14px; border-radius: 10px; transition: 0.25s; }
+    nav a:hover { color: #fff; background: rgba(0,168,255,0.12); }
+
+    .hero { min-height: 68vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 20px; }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 800; margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 35%, #00a8ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 560px; color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 32px; }
+    .ip-box {
+      display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border);
+      padding: 10px 14px 10px 22px; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,168,255,0.14); flex-wrap: wrap; justify-content: center;
+    }
+    .ip-text { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 700; color: #fff; }
+    .btn-copy { background: var(--blue); color: #040811; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.25s; }
+    .btn-copy:hover { transform: translateY(-2px); background: #33bbff; }
+
+    section { max-width: 1160px; margin: 0 auto; padding: 64px 20px; }
+    .section-title { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
+    .section-title span { color: var(--blue); }
+    .section-sub { color: var(--muted); margin-bottom: 30px; font-size: 0.96rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; backdrop-filter: blur(12px); transition: 0.3s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--blue); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 14px; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .card li { color: #d6e6fa; font-size: 0.93rem; line-height: 1.5; padding-left: 16px; position: relative; }
+    .card li::before { content: "•"; position: absolute; left: 0; color: var(--blue); font-weight: bold; }
+    .card.green { border-color: rgba(0,230,118,0.3); } .card.green h3 { color: var(--green); }
+    .card.red { border-color: rgba(255,59,92,0.3); } .card.red h3 { color: var(--red); }
+    .card.gold { border-color: rgba(255,190,11,0.35); background: rgba(255,190,11,0.04); } .card.gold h3 { color: var(--gold); }
+
+    .wiki-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .search-input {
+      flex: 1; min-width: 240px; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(10,16,30,0.9); color: #fff; font-size: 0.96rem; font-family: inherit; outline: none;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .filter-btn { padding: 10px 15px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--blue); color: #040811; border-color: var(--blue); }
+
+    .ench-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .ench-item { background: rgba(12,19,34,0.85); border: 1px solid rgba(0,168,255,0.16); border-radius: 14px; padding: 16px; transition: 0.25s; }
+    .ench-item:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .ench-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .ench-name { font-weight: 700; color: #fff; font-size: 0.98rem; }
+    .ench-lvl { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; padding: 3px 8px; border-radius: 8px; background: rgba(0,168,255,0.16); color: var(--blue); font-weight: 700; }
+    .ench-cat { font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
+    .ench-desc { font-size: 0.88rem; color: #cfe0f5; line-height: 1.45; }
+
+    .portraits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+    .portrait-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: 0.3s; }
+    .portrait-card:hover { transform: translateY(-6px); border-color: var(--blue); }
+    .portrait-card img { width: 100%; height: 230px; object-fit: cover; display: block; }
+    .portrait-info { padding: 14px; text-align: center; }
+    .portrait-info h4 { font-size: 0.98rem; color: #fff; margin-bottom: 4px; }
+    .portrait-info span { font-size: 0.82rem; color: var(--muted); }
+
+    .admin-box { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .admin-box img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); }
+    .admin-details h3 { font-size: 1.3rem; margin-bottom: 6px; }
+    .admin-details p { color: var(--muted); margin-bottom: 12px; font-size: 0.94rem; }
+    .support-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tag { background: rgba(7,11,20,0.85); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; color: #fff; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--blue); color: #040811; font-weight: 700; padding: 12px 20px; border-radius: 12px; transform: translateY(120px); opacity: 0; transition: 0.3s; z-index: 999; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .modal { position: fixed; inset: 0; background: rgba(4,7,15,0.9); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+    .modal.open { display: flex; }
+    .modal img { max-width: 90vw; max-height: 85vh; border-radius: 18px; border: 2px solid var(--blue); }
+
+    footer { text-align: center; padding: 28px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo"><img src="cat4.jpg" alt="Mokynos">Moky<span>nos</span></a>
+    <nav>
+      <a href="#rules">Правила</a>
+      <a href="#mods">Моды</a>
+      <a href="#enchants">Зачарования</a>
+      <a href="#portraits">Портреты</a>
+      <a href="#support">Поддержка</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Mokynos</h1>
+    <p>Спокойный сервер для выживания на версии 1.21.11 с дополнительными зачарованиями, честной игрой и без лишнего шума.</p>
+    <div class="ip-box">
+      <span class="ip-text" id="server-ip">mokynos.duckdns.org:15956</span>
+      <button class="btn-copy" onclick="copyIP()">Скопировать IP</button>
+    </div>
+  </div>
+
+  <section id="rules" class="reveal">
+    <h2 class="section-title">Правила <span>сервера</span></h2>
+    <p class="section-sub">Несколько простых правил, чтобы всем было комфортно играть.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Честная игра</h3>
+        <ul>
+          <li>Запрещены чит-клиенты, X-Ray (моды и ресурспаки), баритон и автокликеры.</li>
+          <li>Запрещён взлом сида мира и использование свободной камеры для поиска чужих баз.</li>
+          <li>Использование багов и дюпов запрещено.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Уважение и постройки</h3>
+        <ul>
+          <li>Не гриферить чужие постройки, не брать вещи из чужих сундуков и не ломать спавн.</li>
+          <li>Не строить лаг-машины, которые нагружают сервер.</li>
+          <li>В чате общаться спокойно, без оскорблений и спама.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="mods" class="reveal">
+    <h2 class="section-title">Список <span>модов</span></h2>
+    <p class="section-sub">Какие моды можно спокойно использовать, а какие запрещены.</p>
+    <div class="grid">
+      <div class="card green">
+        <h3>Разрешённые моды</h3>
+        <ul>
+          <li><strong>Chest Tracker</strong> — поиск предметов по своим сундукам.</li>
+          <li><strong>Оптимизация:</strong> Sodium, Lithium, FerriteCore, Iris Shaders.</li>
+          <li><strong>Удобство:</strong> JEI / REI, AppleSkin, Mouse Tweaks, Inventory Profiles Next, Zoomify, Mod Menu.</li>
+          <li><strong>Общение и схемы:</strong> Simple Voice Chat, Emotecraft, Litematica (только просмотр чертежей, без авто-постройки).</li>
+          <li><strong>Миникарты (Fair-Play):</strong> только версии без отображения игроков, мобов и пещер.</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3>Запрещённые моды</h3>
+        <ul>
+          <li><strong>Чит-клиенты:</strong> Meteor Client, Wurst, Aristois, LiquidBounce и аналоги.</li>
+          <li><strong>Поиск ресурсов:</strong> X-Ray (моды и текстурпаки), ChestESP, StorageESP, SeedCracker.</li>
+          <li><strong>Автоматизация:</strong> Baritone, автокликеры, AutoFish, Litematica Printer / EasyPlace, Tweakeroo.</li>
+          <li><strong>Разведка и PvP:</strong> Freecam, полоски здоровья над игроками, моды на быстрый свап брони и элитр.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Исключение для модерации</h3>
+        <ul>
+          <li>Для главного админа и мл. модераторов разрешён мод <strong>Elytra Swap</strong> (смена нагрудника и элитр на колесо мыши).</li>
+          <li>Используется только для облёта территории и проверки жалоб, но не в обычном PvP.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="enchants" class="reveal">
+    <h2 class="section-title">Зачарования <span>ExcellentEnchants</span></h2>
+    <p class="section-sub">Справочник по всем кастомным чарам и их максимальным уровням.</p>
+    <div class="wiki-controls">
+      <input type="text" class="search-input" id="enchSearch" placeholder="Поиск по названию или описанию (например: Tunnel, River Master)..." oninput="renderEnchants()">
+      <button class="filter-btn active" onclick="setFilter('all', this)">Все</button>
+      <button class="filter-btn" onclick="setFilter('Инструменты', this)">Инструменты</button>
+      <button class="filter-btn" onclick="setFilter('Оружие', this)">Оружие</button>
+      <button class="filter-btn" onclick="setFilter('Броня', this)">Броня</button>
+      <button class="filter-btn" onclick="setFilter('Луки', this)">Луки</button>
+      <button class="filter-btn" onclick="setFilter('Рыбалка', this)">Рыбалка</button>
+      <button class="filter-btn" onclick="setFilter('Универсальные', this)">Универсальные</button>
+    </div>
+    <div class="ench-grid" id="enchGrid"></div>
+  </section>
+
+  <section id="portraits" class="reveal">
+    <h2 class="section-title">Наши <span>портреты</span></h2>
+    <p class="section-sub">Нажми на картинку, чтобы открыть крупнее.</p>
+    <div class="portraits-grid">
+      <div class="portrait-card" onclick="openModal('cat4.jpg')"><img src="cat4.jpg" alt="Orift234"><div class="portrait-info"><h4>Orift234</h4><span>Главный админ</span></div></div>
+      <div class="portrait-card" onclick="openModal('cat1.jpg')"><img src="cat1.jpg" alt="Кот 1"><div class="portrait-info"><h4>Смотритель спавна</h4><span>Следит за порядком</span></div></div>
+      <div class="portrait-card" onclick="openModal('cat2.jpg')"><img src="cat2.jpg" alt="Кот 2"><div class="portrait-info"><h4>Хранитель шахт</h4><span>Защита от X-Ray</span></div></div>
+      <div class="portrait-card" onclick="openModal('cat3.jpg')"><img src="cat3.jpg" alt="Кот 3"><div class="portrait-info"><h4>Удивлённый игрок</h4><span>Когда нашёл фейковые алмазы</span></div></div>
+      <div class="portrait-card" onclick="openModal('cat5.jpg')"><img src="cat5.jpg" alt="Кот 5"><div class="portrait-info"><h4>Чародей</h4><span>Мастер наковальни</span></div></div>
+    </div>
+  </section>
+
+  <section id="support" class="reveal">
+    <h2 class="section-title">Администрация и <span>поддержка</span></h2>
+    <p class="section-sub">Если нашёл баг, хочешь сообщить о нарушителе или задать вопрос — пиши сюда.</p>
+    <div class="admin-box">
+      <img src="cat4.jpg" alt="Orift234">
+      <div class="admin-details">
+        <h3>Главный админ: <span style="color: var(--blue);">Orift234</span></h3>
+        <p>При жалобе на игрока укажи свой ник, ник нарушителя и прикрепи скриншот или видео.</p>
+        <div class="support-tags">
+          <div class="tag">Discord: Orift234</div>
+          <div class="tag">Почта: support@mokynos.fun</div>
+          <div class="tag">Версия: Paper 1.21.11</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Mokynos • 2026 • Orift234</footer>
+  <div class="toast" id="toast">IP-адрес скопирован</div>
+  <div class="modal" id="imgModal" onclick="this.classList.remove('open')"><img id="modalImg" src="" alt="Портрет"></div>
+
+  <script>
+    const enchantsData = [
+      { name: "Tunnel", lvl: "до III", cat: "Инструменты", desc: "Копает область 1x2 (I ур.), 2x2 (II ур.) и 3x3 (III ур.)." },
+      { name: "Veinminer", lvl: "до III", cat: "Инструменты", desc: "Выкапывает всю жилу руды целиком за один блок." },
+      { name: "Blast Mining", lvl: "до V", cat: "Инструменты", desc: "Взрывает блоки при копании (несовместимо с Tunnel и Veinminer)." },
+      { name: "Smelter", lvl: "до V", cat: "Инструменты", desc: "Автоматически переплавляет добытые руды и блоки." },
+      { name: "Telekinesis", lvl: "I", cat: "Инструменты", desc: "Весь лут с добытых блоков падает сразу в инвентарь." },
+      { name: "Treefeller", lvl: "I", cat: "Инструменты", desc: "Срубает всё дерево целиком за один нижний блок." },
+      { name: "Replanter", lvl: "I", cat: "Инструменты", desc: "Автоматически засаживает урожай обратно при сборе." },
+      { name: "Haste", lvl: "до III", cat: "Инструменты", desc: "Даёт эффект «Спешка» во время копания." },
+      { name: "Lucky Miner", lvl: "до III", cat: "Инструменты", desc: "Даёт больше опыта при добыче блоков." },
+      { name: "Glass Breaker", lvl: "I", cat: "Инструменты", desc: "Мгновенно ломает стекло." },
+      { name: "Silk Chest", lvl: "I", cat: "Инструменты", desc: "При ломании сундука он выпадает вместе с содержимым внутри." },
+      { name: "Silk Spawner", lvl: "I", cat: "Инструменты", desc: "Даёт шанс добыть спавнер мобов." },
+      { name: "Double Strike", lvl: "до II", cat: "Оружие", desc: "Шанс нанести двойной урон за один удар." },
+      { name: "Vampire", lvl: "до III", cat: "Оружие", desc: "Восстанавливает здоровье при ударе по врагу." },
+      { name: "Rage", lvl: "до II", cat: "Оружие", desc: "Накладывает эффект «Сила» во время боя." },
+      { name: "Temper", lvl: "до V", cat: "Оружие", desc: "Чем меньше здоровья, тем выше урон." },
+      { name: "Thunder", lvl: "до V", cat: "Оружие", desc: "Бьёт молнией по врагу с дополнительным уроном." },
+      { name: "Cutter", lvl: "до III", cat: "Оружие", desc: "Ломает броню врага и может выбить её с него." },
+      { name: "Decapitator", lvl: "до II", cat: "Оружие", desc: "Позволяет выбить голову игрока или моба при убийстве." },
+      { name: "Thrifty", lvl: "до III", cat: "Оружие", desc: "Шанс выбить яйцо призыва моба." },
+      { name: "Wisdom", lvl: "до V", cat: "Оружие", desc: "Больше опыта с убитых мобов." },
+      { name: "Nimble", lvl: "I", cat: "Оружие", desc: "Весь лут с убитых мобов попадает сразу в инвентарь." },
+      { name: "Swiper", lvl: "до III", cat: "Оружие", desc: "Крадёт опыт у другого игрока при ударе." },
+      { name: "Rocket", lvl: "до III", cat: "Оружие", desc: "Подбрасывает цель вверх при ударе." },
+      { name: "Ice Aspect", lvl: "до III", cat: "Оружие", desc: "Замораживает и замедляет врага." },
+      { name: "Venom / Wither", lvl: "до II", cat: "Оружие", desc: "Отравляет цель ядом или накладывает «Иссушение»." },
+      { name: "Infernus", lvl: "до III", cat: "Оружие", desc: "Поджигает врагов при броске трезубца." },
+      { name: "Dragon Heart", lvl: "до V", cat: "Броня", desc: "Увеличивает максимальный запас сердец." },
+      { name: "Hardened", lvl: "до II", cat: "Броня", desc: "Даёт эффект «Сопротивление» при получении урона." },
+      { name: "Elemental Protection", lvl: "до IV", cat: "Броня", desc: "Снижает урон от зелий и магии." },
+      { name: "Fire / Ice Shield", lvl: "до IV", cat: "Броня", desc: "Поджигает или замораживает атакующего." },
+      { name: "Regrowth", lvl: "до IV", cat: "Броня", desc: "Медленно восстанавливает здоровье вне боя." },
+      { name: "Saturation", lvl: "до III", cat: "Броня", desc: "Периодически восстанавливает сытость." },
+      { name: "Speed / Jumping", lvl: "до II", cat: "Броня", desc: "Пассивные эффекты «Скорость» или «Прыгучесть»." },
+      { name: "Night Vision", lvl: "I", cat: "Броня", desc: "Постоянное ночное зрение на шлеме." },
+      { name: "Water Breathing", lvl: "I", cat: "Броня", desc: "Бесконечное дыхание под водой." },
+      { name: "Flame Walker", lvl: "до II", cat: "Броня", desc: "Позволяет ходить по лаве и защищает от урона магмы." },
+      { name: "Lightweight", lvl: "I", cat: "Броня", desc: "Можно прыгать по грядкам и черепашьим яйцам, не ломая их." },
+      { name: "Ender Bow", lvl: "I", cat: "Луки", desc: "Стреляет эндер-жемчугом вместо стрел." },
+      { name: "Electrified Arrows", lvl: "до III", cat: "Луки", desc: "Вызывает молнию в месте попадания стрелы." },
+      { name: "Vampiric Arrows", lvl: "до III", cat: "Луки", desc: "Восстанавливает здоровье при попадании стрелой." },
+      { name: "Sniper", lvl: "до II", cat: "Луки", desc: "Увеличивает скорость полёта стрел и дальность." },
+      { name: "Flare", lvl: "I", cat: "Луки", desc: "Ставит факел в месте падения стрелы." },
+      { name: "Hover", lvl: "до III", cat: "Луки", desc: "Накладывает эффект «Левитация» на цель." },
+      { name: "River Master", lvl: "до V", cat: "Рыбалка", desc: "Увеличивает дальность заброса поплавка." },
+      { name: "Double Catch", lvl: "до III", cat: "Рыбалка", desc: "Шанс выловить двойной улов." },
+      { name: "Seasoned Angler", lvl: "до III", cat: "Рыбалка", desc: "Больше опыта за рыбалку." },
+      { name: "Auto Reel", lvl: "I", cat: "Рыбалка", desc: "Автоматически подсекает рыбу при клёве." },
+      { name: "Survivalist", lvl: "I", cat: "Рыбалка", desc: "Автоматически жарит пойманную рыбу." },
+      { name: "Soulbound", lvl: "I", cat: "Универсальные", desc: "Предмет не выпадает после смерти, оставаясь в инвентаре." },
+      { name: "Restore", lvl: "до III", cat: "Универсальные", desc: "Спасает предмет от поломки при нулевой прочности." }
+    ];
+    let currentFilter = 'all';
+    function setFilter(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderEnchants();
+    }
+    function renderEnchants() {
+      const q = document.getElementById('enchSearch').value.toLowerCase();
+      document.getElementById('enchGrid').innerHTML = enchantsData
+        .filter(e => (currentFilter === 'all' || e.cat === currentFilter) && (e.name.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q)))
+        .map(e => `<div class="ench-item"><div class="ench-top"><span class="ench-name">${e.name}</span><span class="ench-lvl">${e.lvl}</span></div><div class="ench-cat">${e.cat}</div><div class="ench-desc">${e.desc}</div></div>`)
+        .join('');
+    }
+    function copyIP() {
+      const ip = document.getElementById('server-ip').innerText;
+      const ta = document.createElement('textarea');
+      ta.value = ip;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const t = document.getElementById('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    function openModal(src) { document.getElementById('modalImg').src = src; document.getElementById('imgModal').classList.add('open'); }
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    renderEnchants();
+  </script>
+</body>
+</html>
